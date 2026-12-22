@@ -12,9 +12,14 @@
     "test": "vitest run --project unit",
     "test:watch": "vitest --project unit",
     "test:integration": "vitest run --project integration",
-    "release": "release-it"
+    "release": "release-it",
+    "format": "biome format --write",
+    "lint": "biome lint",
+    "check": "biome check",
+    "check:fix": "biome check --write"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "happy-dom": "^20.14.5",
     "release-it": "^21.1.0",
     "typescript": "^7.0.2",
