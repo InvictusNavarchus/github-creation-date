@@ -30,7 +30,10 @@ describe('getCreationDate (real ungh.cc API)', () => {
   });
 
   it('returns "Unknown" for a repo that does not exist', async () => {
-    const date = await getCreationDate('vitest-dev', 'this-repo-does-not-exist-0000');
+    const date = await getCreationDate(
+      'vitest-dev',
+      'this-repo-does-not-exist-0000',
+    );
 
     expect(date).toBe('Unknown');
     expect(store.size).toBe(0);

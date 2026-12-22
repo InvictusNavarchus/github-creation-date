@@ -39,7 +39,9 @@ describe('injector', () => {
 
   it('returns false when no sidebar is present even if an About heading exists in page content', () => {
     vi.spyOn(console, 'log').mockImplementation(() => {});
-    renderRaw('<main><h2>About</h2><div id="readme-row"><a href="#readme-ov-file">Readme</a></div></main>');
+    renderRaw(
+      '<main><h2>About</h2><div id="readme-row"><a href="#readme-ov-file">Readme</a></div></main>',
+    );
 
     expect(injectCreationDate(ISO)).toBe(false);
     expect(isAlreadyInjected()).toBe(false);
@@ -49,7 +51,10 @@ describe('injector', () => {
     ['SplitPageLayout.Pane', '<div data-component="SplitPageLayout.Pane">'],
     ['PageLayout.Pane', '<div data-component="PageLayout.Pane">'],
     ['data-position="end"', '<div data-position="end">'],
-    ['CodeViewSidebar', '<div class="CodeViewSidebar-module__borderGrid__Lpx5q">'],
+    [
+      'CodeViewSidebar',
+      '<div class="CodeViewSidebar-module__borderGrid__Lpx5q">',
+    ],
     ['Layout-sidebar', '<div class="Layout-sidebar">'],
     ['BorderGrid', '<div class="BorderGrid">'],
     ['aside', '<aside>'],
@@ -75,8 +80,12 @@ describe('injector', () => {
       </div>`);
 
     expect(injectCreationDate(ISO)).toBe(true);
-    expect(injectedAfter(document.getElementById('fallback-readme'))).toBeNull();
-    expect(injectedAfter(document.getElementById('desktop-readme'))?.textContent).toContain(FORMATTED);
+    expect(
+      injectedAfter(document.getElementById('fallback-readme')),
+    ).toBeNull();
+    expect(
+      injectedAfter(document.getElementById('desktop-readme'))?.textContent,
+    ).toContain(FORMATTED);
   });
 
   it('skips sidebar candidates without an About section', () => {
@@ -89,11 +98,15 @@ describe('injector', () => {
       </div>`);
 
     expect(injectCreationDate(ISO)).toBe(true);
-    expect(injectedAfter(document.getElementById('desktop-readme'))?.textContent).toContain(FORMATTED);
+    expect(
+      injectedAfter(document.getElementById('desktop-readme'))?.textContent,
+    ).toContain(FORMATTED);
   });
 
-  it.each([false, true])('ignores the responsive header About section (shared pane: %s)', (sharedPane) => {
-    const header = `
+  it.each([false, true])(
+    'ignores the responsive header About section (shared pane: %s)',
+    (sharedPane) => {
+      const header = `
       <header>
         <div class="CodeViewHeader-module_NarrowOnly BorderGrid">
           <div><h2>About</h2>
@@ -101,20 +114,27 @@ describe('injector', () => {
           </div>
         </div>
       </header>`;
-    const sidebar = `
+      const sidebar = `
       <div class="CodeViewSidebar OverviewSidebar-module_HideWhenNarrow">
         <div><h2>About</h2>
           <div id="desktop-readme"><a href="#readme-ov-file">Readme</a></div>
         </div>
       </div>`;
-    renderRaw(sharedPane
-      ? `<div data-component="SplitPageLayout.Pane">${header}${sidebar}</div>`
-      : `${header}<div data-component="SplitPageLayout.Pane">${sidebar}</div>`);
+      renderRaw(
+        sharedPane
+          ? `<div data-component="SplitPageLayout.Pane">${header}${sidebar}</div>`
+          : `${header}<div data-component="SplitPageLayout.Pane">${sidebar}</div>`,
+      );
 
-    expect(injectCreationDate(ISO)).toBe(true);
-    expect(injectedAfter(document.getElementById('mobile-readme'))).toBeNull();
-    expect(injectedAfter(document.getElementById('desktop-readme'))?.textContent).toContain(FORMATTED);
-  });
+      expect(injectCreationDate(ISO)).toBe(true);
+      expect(
+        injectedAfter(document.getElementById('mobile-readme')),
+      ).toBeNull();
+      expect(
+        injectedAfter(document.getElementById('desktop-readme'))?.textContent,
+      ).toContain(FORMATTED);
+    },
+  );
 
   it('waits for the sidebar when only the responsive header has rendered', () => {
     renderRaw(`
@@ -127,16 +147,21 @@ describe('injector', () => {
     expect(injectCreationDate(ISO)).toBe(false);
     expect(isAlreadyInjected()).toBe(false);
 
-    document.body.insertAdjacentHTML('beforeend', `
+    document.body.insertAdjacentHTML(
+      'beforeend',
+      `
       <div data-component="SplitPageLayout.Pane">
         <div><h2>About</h2>
           <div id="desktop-readme"><a href="#readme-ov-file">Readme</a></div>
         </div>
-      </div>`);
+      </div>`,
+    );
 
     expect(injectCreationDate(ISO)).toBe(true);
     expect(injectedAfter(document.getElementById('mobile-readme'))).toBeNull();
-    expect(injectedAfter(document.getElementById('desktop-readme'))?.textContent).toContain(FORMATTED);
+    expect(
+      injectedAfter(document.getElementById('desktop-readme'))?.textContent,
+    ).toContain(FORMATTED);
     expect(document.querySelectorAll('[id^="ghcd_"]')).toHaveLength(1);
   });
 
@@ -167,7 +192,9 @@ describe('injector', () => {
       </div>`);
 
     expect(injectCreationDate(ISO)).toBe(true);
-    expect(injectedAfter(document.getElementById('readme-row'))?.textContent).toContain(FORMATTED);
+    expect(
+      injectedAfter(document.getElementById('readme-row'))?.textContent,
+    ).toContain(FORMATTED);
   });
 
   it('falls back to the Activity row when there is no Readme link', () => {
@@ -178,16 +205,18 @@ describe('injector', () => {
       </div>`);
 
     expect(injectCreationDate(ISO)).toBe(true);
-    expect(injectedAfter(document.getElementById('activity-row'))?.textContent).toContain(
-      FORMATTED,
-    );
+    expect(
+      injectedAfter(document.getElementById('activity-row'))?.textContent,
+    ).toContain(FORMATTED);
   });
 
   it('as a last resort inserts after the section container', () => {
     render('<div id="section"><h2>About</h2><p>no links</p></div>');
 
     expect(injectCreationDate(ISO)).toBe(true);
-    expect(injectedAfter(document.getElementById('section'))?.textContent).toContain(FORMATTED);
+    expect(
+      injectedAfter(document.getElementById('section'))?.textContent,
+    ).toContain(FORMATTED);
   });
 
   it('matches the heading case-insensitively and ignoring whitespace', () => {

@@ -1,13 +1,13 @@
-const logPrefix = "[github-creation-date]";
+const logPrefix = '[github-creation-date]';
 
 export function log(...args: unknown[]) {
-    console.log(logPrefix, ...args);
+  console.log(logPrefix, ...args);
 }
 
 export function warn(...args: unknown[]) {
-    console.warn(logPrefix, ...args);
+  console.warn(logPrefix, ...args);
 }
 
 export function error(...args: unknown[]) {
-    console.error(logPrefix, ...args);
+  console.error(logPrefix, ...args);
 }

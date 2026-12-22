@@ -26,6 +26,9 @@ describe('cache adapter', () => {
 
   it('writes with a namespaced key', () => {
     setCached('user/repo', '2020-01-05T00:00:00Z');
-    expect(GM_setValue).toHaveBeenCalledWith('creationDate:user/repo', '2020-01-05T00:00:00Z');
+    expect(GM_setValue).toHaveBeenCalledWith(
+      'creationDate:user/repo',
+      '2020-01-05T00:00:00Z',
+    );
   });
 });

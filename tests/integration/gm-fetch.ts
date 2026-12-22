@@ -13,14 +13,27 @@ export function GM_setValue(key: string, value: unknown): void {
 interface RequestOptions {
   method?: string;
   url: string;
-  onload: (response: { status: number; statusText: string; responseText: string }) => void;
+  onload: (response: {
+    status: number;
+    statusText: string;
+    responseText: string;
+  }) => void;
   onerror: (error: unknown) => void;
 }
 
-export function GM_xmlhttpRequest({ method = 'GET', url, onload, onerror }: RequestOptions): void {
+export function GM_xmlhttpRequest({
+  method = 'GET',
+  url,
+  onload,
+  onerror,
+}: RequestOptions): void {
   fetch(url, { method })
     .then(async (res) =>
-      onload({ status: res.status, statusText: res.statusText, responseText: await res.text() }),
+      onload({
+        status: res.status,
+        statusText: res.statusText,
+        responseText: await res.text(),
+      }),
     )
     .catch(onerror);
 }

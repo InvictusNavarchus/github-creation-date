@@ -3,7 +3,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getCreationDate } from './githubRepo';
 
 type Response = { status: number; statusText: string; responseText: string };
-type Handlers = { url: string; onload: (r: Response) => void; onerror: (e: unknown) => void };
+type Handlers = {
+  url: string;
+  onload: (r: Response) => void;
+  onerror: (e: unknown) => void;
+};
 
 const CREATED_AT = '2020-01-05T10:00:00.000Z';
 const ok = (body: unknown): Response => ({
@@ -55,14 +59,26 @@ describe('getCreationDate', () => {
 
     await expect(getCreationDate('user', repo)).resolves.toBe(CREATED_AT);
     expect(GM_xmlhttpRequest).toHaveBeenCalledWith(
-      expect.objectContaining({ method: 'GET', url: `https://ungh.cc/repos/user/${repo}` }),
+      expect.objectContaining({
+        method: 'GET',
+        url: `https://ungh.cc/repos/user/${repo}`,
+      }),
     );
-    expect(GM_setValue).toHaveBeenCalledWith(`creationDate:user/${repo}`, CREATED_AT);
+    expect(GM_setValue).toHaveBeenCalledWith(
+      `creationDate:user/${repo}`,
+      CREATED_AT,
+    );
   });
 
   it.each([
-    ['non-200 status', { status: 404, statusText: 'Not Found', responseText: '' }],
-    ['malformed JSON', { status: 200, statusText: 'OK', responseText: '<html>' }],
+    [
+      'non-200 status',
+      { status: 404, statusText: 'Not Found', responseText: '' },
+    ],
+    [
+      'malformed JSON',
+      { status: 200, statusText: 'OK', responseText: '<html>' },
+    ],
     ['missing repo key', ok({ nope: true })],
     ['null repo', ok({ repo: null })],
     ['non-string createdAt', ok({ repo: { createdAt: 123 } })],
@@ -116,7 +132,9 @@ describe('getCreationDate', () => {
       await getCreationDate('user', `${repo}-broken`);
       respondWith(ok({ repo: { createdAt: CREATED_AT } }));
 
-      await expect(getCreationDate('user', `${repo}-healthy`)).resolves.toBe(CREATED_AT);
+      await expect(getCreationDate('user', `${repo}-healthy`)).resolves.toBe(
+        CREATED_AT,
+      );
     });
 
     it('recovers and caches after a successful retry', async () => {
@@ -127,7 +145,10 @@ describe('getCreationDate', () => {
       respondWith(ok({ repo: { createdAt: CREATED_AT } }));
 
       await expect(getCreationDate('user', repo)).resolves.toBe(CREATED_AT);
-      expect(GM_setValue).toHaveBeenCalledWith(`creationDate:user/${repo}`, CREATED_AT);
+      expect(GM_setValue).toHaveBeenCalledWith(
+        `creationDate:user/${repo}`,
+        CREATED_AT,
+      );
     });
   });
 });
