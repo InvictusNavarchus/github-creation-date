@@ -1,5 +1,5 @@
-import { GM_getValue, GM_setValue } from '$';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { GM_getValue, GM_setValue } from '$';
 import { getCached, setCached } from './cache';
 
 describe('cache adapter', () => {

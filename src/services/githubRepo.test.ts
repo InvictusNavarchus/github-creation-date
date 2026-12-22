@@ -1,5 +1,5 @@
-import { GM_getValue, GM_setValue, GM_xmlhttpRequest } from '$';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { GM_getValue, GM_setValue, GM_xmlhttpRequest } from '$';
 import { getCreationDate } from './githubRepo';
 
 type Response = { status: number; statusText: string; responseText: string };
